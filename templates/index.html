@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Dictionary</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 30px; 
+            background: #eef2f7; 
+        }
+        h1 { 
+            text-align: center; 
+            color: #333; 
+        }
+        form { 
+            text-align: center; 
+            margin-bottom: 20px; 
+        }
+        input[type="text"] { 
+            padding: 10px; 
+            width: 280px; 
+            border-radius: 5px; 
+            border: 1px solid #aaa; 
+        }
+        button { 
+            padding: 10px 15px; 
+            border: none; 
+            border-radius: 5px; 
+            background: #007bff; 
+            color: white; 
+            cursor: pointer; 
+        }
+        button:hover { 
+            background: #0056b3; 
+        }
+        .hint { 
+            text-align: center; 
+            color: gray; 
+            font-size: 14px; 
+            margin-bottom: 20px; 
+        }
+        .card { 
+            max-width: 600px; 
+            margin: auto; 
+            background: #fff; 
+            padding: 25px; 
+            border-radius: 10px; 
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15); 
+        }
+        .label { 
+            font-weight: bold; 
+            margin-top: 10px; 
+            display: block; 
+            color: #444; 
+        }
+        .notfound { 
+            text-align: center; 
+            padding: 20px; 
+            color: red; 
+            font-weight: bold; 
+        }
+        .suggestion { 
+            text-align: center; 
+            margin-top: 10px; 
+            color: #444; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Mini Dictionary</h1>
+    <form method="POST">
+        <input type="text" name="word" placeholder="Enter a word (e.g. happy, fast, strong)" required>
+        <button type="submit">Search</button>
+    </form>
+    <div class="hint">
+        Try words like: <i>happy, sad, fast, strong, bright, brave, calm, smart, angry</i>
+    </div>
+
+    {% if result %}
+    <div class="card">
+        <span class="label">Meaning:</span> {{ result.meaning }}
+        <span class="label">Synonyms:</span> {{ result.synonyms | join(', ') }}
+        <span class="label">Antonyms:</span> {{ result.antonyms | join(', ') }}
+        <span class="label">Related Words:</span> {{ result.related | join(', ') }}
+    </div>
+    {% elif result is none and request.method == "POST" %}
+    <div class="notfound">
+        Word not found in dictionary.
+    </div>
+    {% if suggestion %}
+    <div class="suggestion">
+        Did you mean: <b>{{ suggestion }}</b>?
+    </div>
+    {% endif %}
+    {% endif %}
+</body>
+</html>
